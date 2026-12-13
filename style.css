@@ -1,0 +1,98 @@
+:root {
+  color-scheme: dark;
+  --ink: #f1eee7;
+  --muted: #c8c1b5;
+  --paper: #161716;
+  --band: #20211e;
+  --line: #454740;
+  --accent: #eab98a;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.65 var(--sans);
+}
+a { color: inherit; text-underline-offset: .28em; }
+a:hover { color: var(--accent); }
+a:focus-visible { outline: .15rem solid var(--accent); outline-offset: .25rem; }
+img { display: block; width: 100%; height: auto; }
+p, h1, h2, h3, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.07; }
+h2 { font-size: clamp(2rem, 4.3vw, 3.4rem); letter-spacing: -.04em; }
+.wrap { width: min(100% - 3rem, 78rem); margin-inline: auto; }
+.skip { position: absolute; top: .5rem; left: .5rem; z-index: 1; padding: .5rem 1rem; background: var(--paper); }
+.skip:not(:focus) { clip-path: inset(50%); }
+.masthead, .site-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.masthead { min-height: 5rem; border-bottom: 1px solid var(--line); }
+.wordmark { font-family: var(--serif); font-size: 1.28rem; letter-spacing: -.035em; text-decoration: none; }
+.wordmark span { color: var(--muted); }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+nav a { padding-block: .4rem; color: var(--muted); font-size: .9rem; }
+.masthead nav a:not([aria-current]) { text-decoration: none; }
+.masthead nav a:hover { text-decoration: underline; }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5.5rem);
+  padding-block: clamp(3rem, 6.5vw, 6.5rem) clamp(2.5rem, 5vw, 5rem);
+}
+.eyebrow { color: var(--accent); font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; }
+.hero h1 { margin-block: 1rem 1.2rem; font-size: clamp(3.6rem, 7.5vw, 7.75rem); letter-spacing: -.072em; line-height: .9; }
+.intro { color: var(--muted); font-size: 1.16rem; max-width: 25rem; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6rem;
+  margin-top: 1.8rem;
+  border: 1px solid var(--accent);
+  padding: .65rem 1rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+.button:hover { background: var(--accent); color: var(--paper); }
+.hero-art img { background: var(--band); }
+.hero-art figcaption { color: var(--muted); margin-top: .45rem; font-size: .89rem; }
+.band { background: var(--band); border-block: 1px solid var(--line); }
+.section-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1rem clamp(1.5rem, 5vw, 5.5rem);
+  padding-block: clamp(2.3rem, 5vw, 4.3rem);
+}
+.section-row p { max-width: 40rem; color: var(--muted); }
+.section-row p + p, .contact .text-link { margin-top: .8rem; }
+.contact .text-link { display: inline-block; }
+.social {
+  display: flex;
+  gap: .55rem 1.25rem;
+  flex-wrap: wrap;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.social a { display: inline-block; padding-block: .25rem; }
+.social span, .text-link { color: var(--accent); }
+.site-footer { min-height: 6rem; padding-block: 1.1rem; color: var(--muted); }
+.legal { width: min(100% - 3rem, 51rem); padding-block: 3.5rem; }
+.legal h1 { margin-block: .6rem 1.2rem; font-size: clamp(2.65rem, 6vw, 4.9rem); letter-spacing: -.055em; }
+.legal h2 { margin-block: 2rem .6rem; font-size: clamp(1.6rem, 3.25vw, 2.1rem); letter-spacing: -.025em; }
+.legal h3 { margin-block: 1.8rem .55rem; font-size: 1.52rem; }
+.legal p { color: var(--muted); }
+.legal p + p { margin-top: .75rem; }
+.legal a { overflow-wrap: anywhere; }
+.legal [lang="en"] { border-top: 1px solid var(--line); margin-top: 3rem; }
+.legal + .site-footer { border-top: 1px solid var(--line); }
+
+@media (max-width: 45rem) {
+  .wrap, .legal { width: calc(100% - 2rem); }
+  .hero, .section-row { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 1.8rem; }
+  .hero h1 { font-size: clamp(3.55rem, 13.2vw, 5.1rem); }
+  .masthead nav, .site-footer nav { column-gap: .92rem; }
+}
